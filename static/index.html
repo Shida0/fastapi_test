@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ NEON SHOP</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Аутентификация -->
+        <div id="auth-view" class="glass-card">
+            <h1 class="logo">✨ NEON SHOP</h1>
+            <div class="tab-buttons">
+                <button id="show-login" class="tab-btn active">Вход</button>
+                <button id="show-register" class="tab-btn">Регистрация</button>
+            </div>
+
+            <!-- Логин -->
+            <div id="login-form" class="form active">
+                <h2>Добро пожаловать!</h2>
+                <div class="input-group">
+                    <input type="text" id="login-username" placeholder=" ">
+                    <label>Имя пользователя</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="login-password" placeholder=" ">
+                    <label>Пароль</label>
+                </div>
+                <button class="glow-button" onclick="login()">Войти</button>
+                <p class="hint">demo: Dima / 12345</p>
+            </div>
+
+            <!-- Регистрация -->
+            <div id="register-form" class="form">
+                <h2>Создать аккаунт</h2>
+                <div class="input-group">
+                    <input type="text" id="reg-username" placeholder=" ">
+                    <label>Имя пользователя</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="reg-password" placeholder=" ">
+                    <label>Пароль</label>
+                </div>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="reg-is-seller">
+                    <span class="checkbox-custom"></span>
+                    Я продавец (опционально)
+                </label>
+                <button class="glow-button" onclick="register()">Зарегистрироваться</button>
+            </div>
+
+            <div id="auth-message" class="message"></div>
+        </div>
+
+        <!-- Основное приложение (после авторизации) -->
+        <div id="app-view" class="glass-card">
+            <!-- Навигационное меню -->
+            <div class="nav-menu">
+                <button class="nav-btn" onclick="showView('profile')">👤 Профиль</button>
+                <button class="nav-btn" onclick="showView('catalog')">📦 Каталог</button>
+                <button class="nav-btn" onclick="showView('orders')">📋 Заказы</button>
+                <button class="nav-btn" id="add-product-nav" onclick="showView('add-product')">➕ Добавить товар</button>
+                <button class="nav-btn logout" onclick="logout()">🚪 Выйти</button>
+            </div>
+
+            <!-- Профиль -->
+            <div id="profile-view" class="view">
+                <h2>Мой профиль</h2>
+                <div class="profile-header">
+                    <div class="avatar">👤</div>
+                    <div class="user-info">
+                        <h2 id="user-name">Имя пользователя</h2>
+                        <span id="user-badge" class="badge"></span>
+                    </div>
+                </div>
+                <div class="profile-details">
+                    <p><strong>ID:</strong> <span id="user-id"></span></p>
+                    <p><strong>Продавец:</strong> <span id="user-seller"></span></p>
+                    <p><strong>Создан:</strong> <span id="user-created"></span></p>
+                </div>
+            </div>
+
+            <!-- Каталог товаров -->
+            <div id="catalog-view" class="view">
+                <h2>📦 Каталог товаров</h2>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Поиск...">
+                    <button onclick="searchProducts()">🔍</button>
+                </div>
+                <div id="products-container" class="products-grid"></div>
+            </div>
+
+            <!-- Добавление товара -->
+            <div id="add-product-view" class="view">
+                <h2>➕ Добавить товар</h2>
+                <div class="input-group">
+                    <input type="text" id="product-name" placeholder=" ">
+                    <label>Название</label>
+                </div>
+                <div class="input-group">
+                    <textarea id="product-description" placeholder=" "></textarea>
+                    <label>Описание</label>
+                </div>
+                <div class="input-group">
+                    <input type="number" id="product-price" placeholder=" " min="0">
+                    <label>Цена (₽)</label>
+                </div>
+                <button class="glow-button" onclick="addProduct()">Добавить товар</button>
+                <div id="product-message" class="message"></div>
+                <button class="back-button" onclick="showView('catalog')">← Назад в каталог</button>
+            </div>
+
+            <!-- Заказы -->
+            <div id="orders-view" class="view">
+                <h2>📋 Мои заказы</h2>
+                <div id="orders-container" class="orders-list">
+                    <!-- Заполняется JS -->
+                </div>
+                <button class="back-button" onclick="showView('catalog')">← Назад</button>
+            </div>
+
+            <!-- Детальный просмотр товара (особый случай, не в меню) -->
+            <div id="product-detail-view" class="view">
+                <button class="back-button" onclick="hideDetail()">← Назад в каталог</button>
+                <div id="detail-content" class="detail-card"></div>
+                <div id="edit-form-container" class="edit-form hidden">
+                    <h3>Редактировать товар</h3>
+                    <div class="input-group">
+                        <input type="text" id="edit-name" placeholder=" ">
+                        <label>Название</label>
+                    </div>
+                    <div class="input-group">
+                        <textarea id="edit-description" placeholder=" "></textarea>
+                        <label>Описание</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="number" id="edit-price" placeholder=" " min="0">
+                        <label>Цена</label>
+                    </div>
+                    <button class="glow-button small" onclick="updateProduct()">Сохранить</button>
+                    <button class="back-button" onclick="cancelEdit()">Отмена</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

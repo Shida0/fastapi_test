@@ -1,0 +1,20 @@
+# FastAPI и сервер
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+
+# Асинхронная работа с БД
+aiosqlite==0.20.0
+sqlalchemy[asyncio]==2.0.36
+
+# Миграции
+alembic==1.13.3
+
+# Валидация и настройки
+pydantic==2.10.3
+pydantic-settings==2.7.0
+
+# Переменные окружения
+python-dotenv==1.0.1
+
+passlib[argon2]==1.7.4
+python-jose[cryptography]==3.3.0
